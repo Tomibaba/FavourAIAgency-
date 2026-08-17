@@ -1,0 +1,9 @@
+.env
+*.user
+bin/
+obj/
+node_modules/
+dist/
+.vs/
+*.db
+work/

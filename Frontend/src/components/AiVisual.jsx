@@ -1,0 +1,1 @@
+export default function AiVisual(){return <div className="ai-visual" aria-hidden="true"><div className="orbit o1"/><div className="orbit o2"/><div className="grid"/>{[[50,16],[76,28],[25,38],[57,48],[82,58],[21,72],[52,82]].map(([x,y],i)=><i key={i} style={{left:`${x}%`,top:`${y}%`}}/>)}<b>AI</b></div>}
