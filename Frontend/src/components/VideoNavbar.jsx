@@ -1,0 +1,2 @@
+import ThemeToggle from './ThemeToggle';
+export default function VideoNavbar({theme,setTheme}){return <header className="video-nav"><a href="#top" className="video-logo">FAVOR<br/>ODEBISI <small>AI VIDEO AGENCY</small></a><nav><a href="#work">Work</a><a href="#services">What We Create</a><a href="#about">About</a><a href="#contact">Contact</a><ThemeToggle theme={theme} setTheme={setTheme}/><a className="nav-project" href="#contact">Start a Project ↗</a></nav></header>}

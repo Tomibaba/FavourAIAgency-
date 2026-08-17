@@ -1,0 +1,7 @@
+import { supabase } from '../lib/supabase';
+const cloud = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
+const preset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
+export async function getVideos(admin = false) { if (!supabase) return []; let q=supabase.from('videos').select('*').order('display_order').order('created_at',{ascending:false}); if(!admin)q=q.eq('status','published'); const {data,error}=await q; if(error)throw error; return data||[]; }
+export async function uploadAsset(file, type, progress) { if(!cloud||!preset)throw new Error('Cloudinary is not configured.'); const form=new FormData();form.append('file',file);form.append('upload_preset',preset);form.append('folder','favor-odebisi-agency'); return new Promise((resolve,reject)=>{const xhr=new XMLHttpRequest();xhr.open('POST',`https://api.cloudinary.com/v1_1/${cloud}/${type}/upload`);xhr.upload.onprogress=e=>e.lengthComputable&&progress?.(Math.round(e.loaded/e.total*100));xhr.onload=()=>xhr.status<300?resolve(JSON.parse(xhr.responseText)):reject(new Error('Cloudinary upload failed.'));xhr.onerror=()=>reject(new Error('Cloudinary upload failed.'));xhr.send(form);});}
+export async function saveVideo(record,id){if(!supabase)throw new Error('Supabase is not configured.');const q=id?supabase.from('videos').update(record).eq('id',id):supabase.from('videos').insert(record);const {error}=await q;if(error)throw error;}
+export async function removeVideo(id){const {error}=await supabase.from('videos').delete().eq('id',id);if(error)throw error;}
