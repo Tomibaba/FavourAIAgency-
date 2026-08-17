@@ -1,0 +1,3 @@
+import { useState } from 'react';
+const links = ['About', 'Services', 'Work', 'Process', 'Contact'];
+export default function Navbar() { const [open, setOpen] = useState(false); return <header className="nav"><a href="#top" className="logo" onClick={() => setOpen(false)}><span>FAVOUR<br/>ODEBISI</span><small>AI AGENCY</small></a><button className="menu" aria-label="Toggle navigation" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? '×' : '☰'}</button><nav className={open ? 'open' : ''}>{links.map(link => <a href={`#${link.toLowerCase()}`} onClick={() => setOpen(false)} key={link}>{link}</a>)}<a className="nav-cta" href="#contact" onClick={() => setOpen(false)}>Start a Project <b>↗</b></a></nav></header> }
